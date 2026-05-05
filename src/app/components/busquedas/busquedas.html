@@ -1,0 +1,36 @@
+<div class="p-6 bg-black text-white min-h-screen">
+
+  <h1 class="text-2xl font-bold mb-6">
+    Sugerencias de clientes
+  </h1>
+
+  <!-- LOADING -->
+  <div *ngIf="loading">
+    Cargando...
+  </div>
+
+  <!-- SIN DATOS -->
+  <div *ngIf="!loading && busquedas.length === 0">
+    No hay búsquedas registradas
+  </div>
+
+  <!-- LISTA -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+  <div *ngFor="let b of busquedas"
+       class="bg-gray-900 rounded-xl overflow-hidden shadow">
+
+    <img 
+      [src]="b.imagen || 'https://picsum.photos/300/400'"
+      class="w-full h-40 object-cover">
+
+    <div class="p-2">
+      <p class="text-sm font-semibold">{{ b.nombre }}</p>
+      <p class="text-xs text-gray-400">
+        {{ b.fecha | date:'short' }}
+      </p>
+    </div>
+
+  </div>
+
+</div>

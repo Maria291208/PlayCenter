@@ -1,0 +1,44 @@
+<div class="flex justify-center items-center min-h-screen bg-black text-white px-4
+            bg-[radial-gradient(circle_at_top,rgba(34,211,238,0.1),transparent)]">
+
+  <!-- TARJETA -->
+  <div class="w-full max-w-md p-10 rounded-2xl 
+              bg-gradient-to-br from-[#0f172a] to-[#020617] 
+              border border-white/10 shadow-xl text-center">
+
+    <!-- ICONO -->
+    <div class="w-16 h-16 mx-auto mb-5 flex items-center justify-center
+                rounded-full bg-cyan-500/10 border border-cyan-400/20
+                text-3xl text-cyan-400 shadow-md">
+
+      ✔
+
+    </div>
+
+    <!-- TÍTULO -->
+    <h2 class="text-2xl font-bold mb-2
+               bg-gradient-to-r from-cyan-400 to-purple-500 
+               text-transparent bg-clip-text">
+      Pedido confirmado
+    </h2>
+
+    <!-- MENSAJE -->
+    <p class="text-gray-400 mb-6 text-sm leading-relaxed">
+      Estamos preparando tu pedido.<br>
+      Te contactaremos por WhatsApp.
+    </p>
+
+    <!-- BOTÓN -->
+    <button
+      (click)="volver()"
+      class="w-full py-2 rounded-lg 
+             bg-gradient-to-r from-cyan-500 to-purple-500 
+             hover:scale-105 transition duration-300">
+
+      Volver a la tienda
+
+    </button>
+
+  </div>
+
+</div>

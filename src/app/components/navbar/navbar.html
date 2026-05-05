@@ -1,0 +1,89 @@
+<nav class="navbar">
+
+  <!-- LOGO -->
+  <div class="logo">
+    🎮 PLAYCENTER
+  </div>
+
+  <!-- MENÚ CENTRAL -->
+  <div class="menu">
+
+    <!-- ADMIN -->
+    <ng-container *ngIf="supabaseService.rol === 'admin'">
+
+      <a routerLink="/" routerLinkActive="activo"
+         [routerLinkActiveOptions]="{ exact: true }"
+         class="nav-link">
+        Inicio
+      </a>
+
+      <a routerLink="/productos" routerLinkActive="activo"
+         class="nav-link">
+        Catálogo
+      </a>
+
+      <a routerLink="/admin" routerLinkActive="activo"
+         class="nav-link">
+        Admin
+      </a>
+
+      <a routerLink="/admin-pedidos" routerLinkActive="activo"
+         class="nav-link">
+        Pedidos
+      </a>
+
+      <a routerLink="/admin-busquedas" routerLinkActive="activo"
+         class="nav-link">
+        Sugerencias
+      </a>
+      <a routerLink="/estadisticas"
+   routerLinkActive="activo"
+   class="nav-link"> Estadísticas
+</a>
+
+    </ng-container>
+
+    <!-- USUARIO -->
+    <ng-container *ngIf="supabaseService.rol !== 'admin'">
+
+      <a routerLink="/" routerLinkActive="activo"
+         [routerLinkActiveOptions]="{ exact: true }"
+         class="nav-link">
+        Inicio
+      </a>
+
+      <a routerLink="/productos" routerLinkActive="activo"
+         class="nav-link">
+        Catálogo
+      </a>
+
+    </ng-container>
+
+  </div>
+
+  <!-- DERECHA -->
+  <div class="acciones">
+
+    <!-- NO LOGUEADO -->
+    <ng-container *ngIf="!supabaseService.usuario">
+      <a routerLink="/login" class="link">Login</a>
+      <a routerLink="/registro" class="link">Registro</a>
+    </ng-container>
+
+    <!-- LOGUEADO -->
+    <ng-container *ngIf="supabaseService.usuario">
+      <span class="email">
+        {{ supabaseService.usuario.email }}
+      </span>
+
+      <button (click)="salir()" class="btn-salir">
+        Salir
+      </button>
+    </ng-container>
+
+
+
+</div>
+
+
+</nav>

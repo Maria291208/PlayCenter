@@ -1,0 +1,77 @@
+<div class="min-h-screen flex items-center justify-center bg-black px-4 pt-24">
+
+  <!-- TARJETA -->
+  <div class="w-full max-w-sm p-8 rounded-2xl 
+              bg-gradient-to-br from-[#0f172a] to-[#020617] 
+              border border-white/10 shadow-xl">
+
+    <!-- TÍTULO -->
+    <h2 class="text-2xl font-bold text-center mb-6 
+               bg-gradient-to-r from-cyan-400 to-purple-500 
+               text-transparent bg-clip-text">
+      Iniciar Sesión
+    </h2>
+
+    <!-- EMAIL -->
+    <div class="mb-4">
+      <label class="text-xs text-gray-400">Correo</label>
+
+      <input 
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        (ngModelChange)="validar()"
+        class="w-full mt-1 p-2 rounded-lg bg-black/40 border outline-none transition focus:border-cyan-400"
+        [class.border-red-500]="errores.email"
+        [class.border-white/10]="!errores.email">
+
+      <p *ngIf="errores.email" class="text-red-400 text-xs mt-1">
+        {{ errores.email }}
+      </p>
+    </div>
+
+    <!-- PASSWORD -->
+    <div class="mb-5">
+      <label class="text-xs text-gray-400">Contraseña</label>
+
+      <input 
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        (ngModelChange)="validar()"
+        class="w-full mt-1 p-2 rounded-lg bg-black/40 border outline-none transition focus:border-cyan-400"
+        [class.border-red-500]="errores.password"
+        [class.border-white/10]="!errores.password">
+
+      <p *ngIf="errores.password" class="text-red-400 text-xs mt-1">
+        {{ errores.password }}
+      </p>
+    </div>
+
+    <!-- BOTÓN -->
+    <button 
+      (click)="validar() && login()"
+      [disabled]="loading"
+      class="w-full py-2 rounded-lg 
+             bg-gradient-to-r from-cyan-500 to-purple-500 
+             hover:scale-105 transition 
+             disabled:opacity-40">
+
+      <span *ngIf="!loading">Iniciar Sesión</span>
+      <span *ngIf="loading">Procesando...</span>
+
+    </button>
+
+    <!-- REGISTRO -->
+    <p class="text-center text-sm text-gray-400 mt-5">
+      ¿No tienes cuenta?
+      <span 
+        (click)="irRegistro()"
+        class="text-cyan-400 cursor-pointer hover:underline">
+        Regístrate
+      </span>
+    </p>
+
+  </div>
+
+</div>

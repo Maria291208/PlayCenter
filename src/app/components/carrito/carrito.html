@@ -1,0 +1,123 @@
+<div class="p-6 bg-black text-white min-h-screen">
+
+  <!-- TÍTULO -->
+  <h2 class="text-3xl font-bold mb-8 
+             bg-gradient-to-r from-cyan-400 to-purple-500 
+             text-transparent bg-clip-text">
+    Carrito de compras
+  </h2>
+
+  <!--VACÍO -->
+  <div *ngIf="carrito.length === 0" 
+       class="flex flex-col items-center justify-center text-center text-gray-400 mt-16">
+
+    <div class="text-5xl mb-4">🛒</div>
+
+    <p class="mb-4">Tu carrito está vacío</p>
+
+    <button (click)="irPedido()"
+      class="px-6 py-2 rounded-lg 
+             bg-gradient-to-r from-cyan-500 to-purple-500 
+             hover:scale-105 transition">
+      Explorar productos
+    </button>
+
+  </div>
+
+  <!--  CONTENIDO -->
+  <div *ngIf="carrito.length > 0" class="grid md:grid-cols-2 gap-6">
+
+    <!--  LISTA -->
+    <div class="space-y-4">
+
+      <div *ngFor="let p of carrito; let i = index"
+           class="bg-gradient-to-br from-[#0f172a] to-[#020617] 
+                  p-4 rounded-2xl border border-white/10
+                  flex items-center gap-4 hover:scale-[1.02] transition">
+
+        <!-- IMAGEN -->
+        <div class="w-20 h-24 relative">
+
+          <img 
+            [src]="p.imagen || 'https://picsum.photos/200'"
+            class="absolute inset-0 w-full h-full object-cover blur-xl opacity-40 rounded">
+
+          <img 
+            [src]="p.imagen || 'https://picsum.photos/200'"
+            class="relative w-full h-full object-contain rounded">
+        </div>
+
+        <!-- INFO -->
+        <div class="flex-1">
+
+          <h3 class="font-semibold text-sm mb-1">
+            {{ p.nombre }}
+          </h3>
+
+          <div>
+
+            <span *ngIf="!p.oferta" class="text-cyan-400 font-semibold text-sm">
+              Bs {{ p.precio }}
+            </span>
+
+            <div *ngIf="p.oferta">
+              <span class="line-through text-gray-500 text-xs mr-1">
+                Bs {{ p.precio }}
+              </span>
+              <span class="text-cyan-400 font-bold text-sm">
+                Bs {{ p.precio_oferta }}
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!--  ELIMINAR -->
+        <button (click)="eliminar(i)"
+          class="w-8 h-8 flex items-center justify-center 
+                 rounded-full border border-white/10 
+                 hover:bg-white/10 transition text-sm">
+
+          ✕
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!--  RESUMEN -->
+    <div class="bg-gradient-to-br from-[#0f172a] to-[#020617] 
+                p-6 rounded-2xl border border-white/10 h-fit">
+
+      <h3 class="text-lg font-semibold mb-4 text-gray-300">
+        Resumen
+      </h3>
+
+      <div class="flex justify-between text-sm mb-2 text-gray-400">
+        <span>Productos</span>
+        <span>{{ carrito.length }}</span>
+      </div>
+
+      <div class="flex justify-between text-sm mb-4 text-gray-400">
+        <span>Total</span>
+        <span class="text-cyan-400 font-semibold">
+          Bs {{ total }}
+        </span>
+      </div>
+
+      <button (click)="irPedido()"
+        class="w-full py-3 rounded-lg 
+               bg-gradient-to-r from-cyan-500 to-purple-500 
+               hover:scale-105 transition">
+
+        Finalizar compra
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

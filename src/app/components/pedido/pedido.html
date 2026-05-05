@@ -1,0 +1,148 @@
+<div class="p-6 bg-black text-white min-h-screen">
+
+  <!--  TITULO -->
+  <h2 class="text-3xl font-bold mb-8 
+    bg-gradient-to-r from-cyan-400 to-purple-500 
+    text-transparent bg-clip-text">
+    Finalizar compra
+  </h2>
+
+  <div class="grid md:grid-cols-2 gap-8">
+
+    <!--  RESUMEN -->
+    <div class="bg-gradient-to-br from-[#0f172a] to-[#020617] 
+                p-6 rounded-2xl border border-white/10">
+
+      <h3 class="text-lg font-semibold mb-4 text-gray-300">
+         Resumen
+      </h3>
+
+      <div *ngIf="carrito.length === 0" class="text-gray-400 text-sm">
+        No hay productos en el carrito
+      </div>
+
+      <div *ngFor="let p of carrito"
+           class="flex justify-between text-sm mb-2 border-b border-white/5 pb-2">
+
+        <span>{{ p.nombre }}</span>
+
+        <span class="text-cyan-400 font-semibold">
+          Bs {{ p.oferta ? p.precio_oferta : p.precio }}
+        </span>
+
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-white/10 flex justify-between font-bold">
+        <span>Total</span>
+        <span class="text-cyan-400">Bs {{ total }}</span>
+      </div>
+
+    </div>
+
+    <!--  FORM -->
+    <div class="bg-gradient-to-br from-[#0f172a] to-[#020617] 
+                p-6 rounded-2xl border border-white/10">
+
+      <h3 class="text-lg font-semibold mb-5 text-gray-300">
+         Datos
+      </h3>
+
+      <div class="grid gap-4">
+
+        <!-- NOMBRE -->
+        <div>
+          <label class="text-xs text-gray-400">Nombre</label>
+          <input [(ngModel)]="nombre"
+            class="input"
+            [class.border-red-500]="errores.nombre">
+
+          <p *ngIf="errores.nombre" class="error">
+            {{ errores.nombre }}
+          </p>
+        </div>
+
+        <!-- APELLIDO -->
+        <div>
+          <label class="text-xs text-gray-400">Apellido</label>
+          <input [(ngModel)]="apellido"
+            class="input"
+            [class.border-red-500]="errores.apellido">
+
+          <p *ngIf="errores.apellido" class="error">
+            {{ errores.apellido }}
+          </p>
+        </div>
+
+        <!-- CELULAR -->
+        <div>
+          <label class="text-xs text-gray-400">Celular</label>
+          <input [(ngModel)]="celular"
+            class="input"
+            [class.border-red-500]="errores.celular">
+
+          <p *ngIf="errores.celular" class="error">
+            {{ errores.celular }}
+          </p>
+        </div>
+
+        <!-- ENTREGA -->
+        <div>
+          <label class="text-xs text-gray-400">Entrega</label>
+          <select [(ngModel)]="tipoEntrega" class="input">
+
+            <option value="local">Recojo en local</option>
+            <option value="delivery">Delivery</option>
+            <option value="envio">Envío</option>
+
+          </select>
+        </div>
+
+        <!-- ENVIO -->
+        <div *ngIf="tipoEntrega === 'envio'" class="grid gap-3">
+
+          <select [(ngModel)]="ciudad"
+            class="input"
+            [class.border-red-500]="errores.ciudad">
+
+            <option value="">Selecciona departamento</option>
+            <option *ngFor="let d of departamentos" [value]="d">
+              {{ d }}
+            </option>
+
+          </select>
+
+          <p *ngIf="errores.ciudad" class="error">
+            {{ errores.ciudad }}
+          </p>
+
+          <input [(ngModel)]="ci"
+            placeholder="CI"
+            class="input"
+            [class.border-red-500]="errores.ci">
+
+          <p *ngIf="errores.ci" class="error">
+            {{ errores.ci }}
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- BOTÓN -->
+      <button
+        (click)="validarFormulario() && enviarPedido()"
+        [disabled]="loading"
+        class="mt-6 w-full py-3 rounded-lg 
+        bg-gradient-to-r from-cyan-500 to-purple-500 
+        hover:scale-105 transition disabled:opacity-40">
+
+        <span *ngIf="!loading">Confirmar pedido</span>
+        <span *ngIf="loading">Procesando...</span>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

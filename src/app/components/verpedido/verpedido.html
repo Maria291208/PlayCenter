@@ -1,0 +1,97 @@
+<div class="p-6 bg-black text-white min-h-screen">
+
+  <!-- 🧠 TÍTULO -->
+  <h2 class="text-2xl font-bold mb-6 bg-gradient-to-r from-cyan-400 to-purple-500 text-transparent bg-clip-text">
+     Pedidos
+  </h2>
+
+  <!-- LISTADO -->
+  <div class="grid md:grid-cols-2 gap-5">
+
+    <div *ngFor="let p of pedidos"
+         class="bg-gradient-to-br from-[#0f172a] to-[#020617] p-5 rounded-xl border border-white/10 hover:bg-white/5 transition">
+
+      <!-- HEADER -->
+      <div class="flex justify-between items-start mb-3">
+
+        <div>
+          <h3 class="font-semibold text-white text-sm">
+            {{ p.nombre }} {{ p.apellido }}
+          </h3>
+
+          <p class="text-xs text-gray-400 mt-1">
+             {{ p.celular }}
+          </p>
+        </div>
+
+        <span class="text-xs px-2 py-1 rounded bg-purple-500/20 text-purple-300">
+          {{ p.tipo_entrega }}
+        </span>
+
+      </div>
+
+      <!-- INFO -->
+      <div class="text-sm text-gray-300 space-y-1 mb-3">
+
+        <p *ngIf="p.ci"> CI: {{ p.ci }}</p>
+        <p *ngIf="p.ciudad"> {{ p.ciudad }}</p>
+
+      </div>
+
+      <!-- BOTONES -->
+      <div class="flex gap-2 mt-3">
+
+        <!-- VER DETALLE -->
+        <button (click)="verDetalle(p.id!)"
+          class="px-4 py-1.5 text-sm rounded-lg bg-gradient-to-r from-cyan-500 to-purple-500 hover:scale-105 transition">
+          Ver productos
+        </button>
+
+        <!-- WHATSAPP -->
+        <button (click)="enviarWhatsApp(p)"
+          class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition flex items-center justify-center">
+
+          <svg xmlns="http://www.w3.org/2000/svg"
+               class="w-5 h-5 text-green-400"
+               fill="currentColor"
+               viewBox="0 0 24 24">
+
+            <path d="M20.52 3.48A11.91 11.91 0 0012.02 0C5.38 0 .02 5.36.02 12c0 2.11.55 4.18 1.6 6.02L0 24l6.15-1.61A11.94 11.94 0 0012.02 24c6.64 0 12-5.36 12-12 0-3.2-1.25-6.2-3.5-8.52zM12.02 22c-1.86 0-3.7-.5-5.3-1.44l-.38-.23-3.65.96.98-3.56-.25-.37A9.96 9.96 0 012.02 12c0-5.52 4.48-10 10-10s10 4.48 10 10-4.48 10-10 10zm5.48-7.54c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.46-.88-.78-1.47-1.74-1.64-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.08 2.9 1.23 3.1.15.2 2.12 3.24 5.13 4.55.72.31 1.28.5 1.72.64.72.23 1.37.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.12-.27-.2-.57-.35z"/>
+          </svg>
+
+        </button>
+
+      </div>
+
+      <!-- DETALLE -->
+      <div *ngIf="detalles[p.id!]"
+           class="mt-4 border-t border-white/10 pt-3 space-y-2">
+
+        <div *ngFor="let d of detalles[p.id!]"
+             class="flex justify-between items-center text-sm bg-black/30 px-3 py-2 rounded">
+
+          <span class="text-gray-300">
+            {{ d.nombre }}
+          </span>
+
+          <span class="text-cyan-400 font-semibold">
+            Bs {{ d.precio }}
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- VACÍO -->
+  <div *ngIf="pedidos.length === 0"
+       class="text-center text-gray-500 mt-10">
+
+    No hay pedidos registrados 
+
+  </div>
+
+</div>

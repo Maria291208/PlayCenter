@@ -1,0 +1,41 @@
+<div class="min-h-screen bg-black text-white p-6">
+
+  <!-- TÍTULO -->
+  <h2 class="text-3xl font-bold mb-8 
+             bg-gradient-to-r from-cyan-400 to-purple-500 
+             text-transparent bg-clip-text">
+    📊 Estadísticas del sistema
+  </h2>
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="text-center text-gray-400">
+    Cargando estadísticas...
+  </div>
+  <div class="grid md:grid-cols-2 gap-6">
+
+  <!-- 📊 PEDIDOS -->
+  <div class="bg-[#020617] p-6 rounded-2xl border border-white/10">
+    <h3 class="text-gray-300 mb-4">Productos más pedidos</h3>
+    <canvas baseChart
+      [data]="pedidosChartData"
+      [options]="chartOptions"
+      [type]="'bar'">
+    </canvas>
+  </div>
+
+  <!-- 🔍 BUSQUEDAS -->
+  <div class="bg-[#020617] p-6 rounded-2xl border border-white/10">
+    <h3 class="text-gray-300 mb-4">Productos más buscados</h3>
+    <canvas baseChart
+      [data]="busquedasChartData"
+      [options]="chartOptions"
+      [type]="'bar'">
+    </canvas>
+  </div>
+
+</div>
+
+  </div>
+
+
+

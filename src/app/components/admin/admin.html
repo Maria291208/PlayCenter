@@ -1,0 +1,199 @@
+<div class="p-6 bg-black text-white min-h-screen">
+
+  <h1 class="text-2xl font-bold mb-6 bg-gradient-to-r from-cyan-400 to-purple-500 text-transparent bg-clip-text">
+    Panel de Productos
+  </h1>
+
+  <!-- FORM -->
+  <div class="bg-gradient-to-br from-[#0f172a] to-[#020617] p-6 rounded-2xl mb-6 border border-white/10 shadow-lg">
+
+    <p class="text-gray-400 mb-6 text-sm">
+      Completa los datos para agregar un nuevo producto
+    </p>
+
+    <div class="grid grid-cols-2 gap-4">
+
+      <!-- NOMBRE -->
+       <div>
+  <label class="text-sm text-gray-400">Nombre</label>
+
+  <input [(ngModel)]="nombre"
+    placeholder="Ej: GTA V"
+    (ngModelChange)="errores.nombre=''; errorNombre=''"
+    [class.border-pink-500]="errores.nombre || errorNombre"
+    class="w-full p-2 bg-black/40 border border-white/10 rounded-lg mt-1 
+           focus:outline-none focus:border-cyan-400 transition">
+
+  <!-- ERROR VACÍO -->
+  <p *ngIf="errores.nombre" class="text-pink-400 text-xs mt-1">
+    {{ errores.nombre }}
+  </p>
+
+  <!-- ERROR DUPLICADO -->
+  <p *ngIf="!errores.nombre && errorNombre" class="text-pink-400 text-xs mt-1">
+    {{ errorNombre }}
+  </p>
+</div>
+
+      <!-- PRECIO -->
+      <div>
+        <label class="text-sm text-gray-400">Precio</label>
+        <input type="number" [(ngModel)]="precio"
+          placeholder="Ej: 250"
+          [class.border-pink-500]="errores.precio"
+          class="w-full p-2 bg-black/40 border border-white/10 rounded-lg mt-1 focus:outline-none focus:border-cyan-400 transition">
+
+        <p *ngIf="errores.precio" class="text-pink-400 text-xs mt-1">
+          Precio inválido
+        </p>
+      </div>
+
+      <!-- IMAGEN -->
+      <div class="col-span-2">
+        <label class="text-sm text-gray-400">Imagen</label>
+        <input type="file"
+          (change)="onFileSelected($event)"
+          [class.border-pink-500]="errores.imagen"
+          class="w-full p-2 bg-black/40 border border-white/10 rounded-lg mt-1 cursor-pointer">
+
+        <p *ngIf="errores.imagen" class="text-pink-400 text-xs mt-1">
+          Debes subir una imagen
+        </p>
+      </div>
+
+      <!-- PREVIEW -->
+      <div *ngIf="preview" class="col-span-2 flex justify-center">
+        <img [src]="preview"
+          class="h-40 object-contain rounded-lg border border-white/10 shadow">
+      </div>
+
+      <!-- CATEGORIA -->
+      <div>
+        <label class="text-sm text-gray-400">Categoría</label>
+        <select [(ngModel)]="categoria"
+          [class.border-pink-500]="errores.categoria"
+          class="w-full p-2 bg-black/40 border border-white/10 rounded-lg mt-1 focus:outline-none focus:border-cyan-400">
+
+          <option value="">Seleccionar</option>
+          <option *ngFor="let c of categorias">{{ c }}</option>
+        </select>
+
+        <p *ngIf="errores.categoria" class="text-pink-400 text-xs mt-1">
+          Selecciona una categoría
+        </p>
+      </div>
+
+      <!-- PLATAFORMA -->
+      <div>
+        <label class="text-sm text-gray-400">Plataforma</label>
+        <select [(ngModel)]="plataforma"
+          [class.border-pink-500]="errores.plataforma"
+          class="w-full p-2 bg-black/40 border border-white/10 rounded-lg mt-1 focus:outline-none focus:border-cyan-400">
+
+          <option value="">Seleccionar</option>
+          <option *ngFor="let p of plataformas">{{ p }}</option>
+        </select>
+
+        <p *ngIf="errores.plataforma" class="text-pink-400 text-xs mt-1">
+          Selecciona plataforma
+        </p>
+      </div>
+
+      <!-- TIPO -->
+      <div>
+        <label class="text-sm text-gray-400">Tipo</label>
+        <select [(ngModel)]="tipo"
+          [class.border-pink-500]="errores.tipo"
+          class="w-full p-2 bg-black/40 border border-white/10 rounded-lg mt-1 focus:outline-none focus:border-cyan-400">
+
+          <option value="">Seleccionar</option>
+          <option *ngFor="let t of tipos">{{ t }}</option>
+        </select>
+
+        <p *ngIf="errores.tipo" class="text-pink-400 text-xs mt-1">
+          Selecciona tipo
+        </p>
+      </div>
+
+      <!-- OFERTA -->
+      <div class="flex items-center gap-2 mt-6">
+        <input type="checkbox" [(ngModel)]="oferta" class="accent-purple-500">
+        <label class="text-sm text-gray-400">En oferta</label>
+      </div>
+
+      <!-- PRECIO OFERTA -->
+      <div *ngIf="oferta">
+        <label class="text-sm text-gray-400">Precio oferta</label>
+        <input type="number"
+          [(ngModel)]="precio_oferta"
+          [class.border-pink-500]="errores.precio_oferta"
+          class="w-full p-2 bg-black/40 border border-white/10 rounded-lg mt-1 focus:outline-none focus:border-cyan-400">
+
+        <p *ngIf="errores.precio_oferta" class="text-pink-400 text-xs mt-1">
+          Precio inválido
+        </p>
+      </div>
+
+    </div>
+
+    <!-- BOTONES -->
+    <button *ngIf="!editando"
+      (click)="crear()"
+      class="mt-6 w-full py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-purple-500 hover:scale-105 transition">
+      Crear producto
+    </button>
+
+    <button *ngIf="editando"
+      (click)="actualizar()"
+      class="mt-6 w-full py-2 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 hover:scale-105 transition">
+      Actualizar producto
+    </button>
+
+  </div>
+
+  <!-- TABLA -->
+  <div class="bg-gradient-to-br from-[#0f172a] to-[#020617] p-6 rounded-2xl border border-white/10">
+
+    <table class="w-full text-sm">
+      <tr class="text-gray-400 border-b border-white/10">
+        <th class="text-left py-2">Nombre</th>
+        <th class="text-left">Precio</th>
+        <th class="text-left">Categoría</th>
+        <th class="text-left">Acciones</th>
+      </tr>
+
+      <tr *ngFor="let p of productos; trackBy: trackById"
+          class="border-b border-white/5 hover:bg-white/5 transition">
+
+        <td class="py-2">{{ p.nombre }}</td>
+
+        <td>
+          <span *ngIf="!p.oferta">Bs {{ p.precio }}</span>
+          <span *ngIf="p.oferta" class="text-pink-400">
+            Bs {{ p.precio_oferta }}
+          </span>
+        </td>
+
+        <td>{{ p.categoria }}</td>
+
+        <td class="flex gap-2 py-2">
+
+          <button (click)="editar(p)"
+            class="px-3 py-1 rounded bg-white/10 hover:bg-white/20 transition">
+            Editar
+          </button>
+
+          <button (click)="eliminar(p.id)"
+            class="px-3 py-1 rounded bg-red-500/20 text-red-400 hover:bg-red-500/40 transition">
+            Eliminar
+          </button>
+
+        </td>
+
+      </tr>
+
+    </table>
+
+  </div>
+
+</div>
