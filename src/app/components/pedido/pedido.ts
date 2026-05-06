@@ -34,21 +34,16 @@ export class PedidoComponent implements OnInit {
   //CARGAR CARRITO
   ngOnInit() {
 
-  if (typeof window === 'undefined') return;
+  if (typeof window !== 'undefined') {
 
-  const user = this.supabaseService.usuario;
+    const user = this.supabaseService.usuario;
 
-  if (!user) {
-    this.carrito = [];
-    this.total = 0;
-    return;
+    const key = user ? `carrito_${user.id}` : 'carrito_invitado';
+
+    this.carrito = JSON.parse(localStorage.getItem(key) || '[]');
+
+    this.calcularTotal();
   }
-
-  const key = `carrito_${user.id}`;
-
-  this.carrito = JSON.parse(localStorage.getItem(key) || '[]');
-
-  this.calcularTotal();
 }
 
   //TOTAL
@@ -81,80 +76,87 @@ export class PedidoComponent implements OnInit {
 
     return true;
   }
-
-  // ENVIAR PEDIDO
   async enviarPedido() {
 
-    if (!this.formularioValido()) return;
+  if (!this.formularioValido()) return;
 
-    this.loading = true;
+  this.loading = true;
 
-    let carrito: Producto[] = [];
+  const user = this.supabaseService.usuario;
+  const key = user ? `carrito_${user.id}` : 'carrito_invitado';
 
-    if (typeof window !== 'undefined') {
-      carrito = JSON.parse(localStorage.getItem('carrito') || '[]');
-    }
+  let carrito: Producto[] = JSON.parse(localStorage.getItem(key) || '[]');
 
-    if (carrito.length === 0) {
-      alert('Carrito vacío');
-      this.loading = false;
-      return;
-    }
-
-    try {
-
-      // CREAR PEDIDO
-      const pedido: Pedido = {
-        nombre: this.nombre,
-        apellido: this.apellido,
-        celular: this.celular,
-        tipo_entrega: this.tipoEntrega,
-        ciudad: this.tipoEntrega === 'envio' ? this.ciudad : undefined,
-        ci: this.tipoEntrega === 'envio' ? this.ci : undefined
-      };
-
-      const { data, error } = await this.supabaseService.supabase
-        .from('pedidos')
-        .insert([pedido])
-        .select();
-
-      if (error || !data) {
-        throw error;
-      }
-
-      const pedidoId = data[0].id;
-
-      //DETALLE PEDIDO
-      const detalles: DetallePedido[] = carrito.map(p => ({
-        pedido_id: pedidoId,
-        producto_id: p.id,
-        nombre: p.nombre,
-        precio: p.oferta ? p.precio_oferta : p.precio,
-        cantidad: 1
-      }));
-
-      const { error: errorDetalle } = await this.supabaseService.supabase
-        .from('detalle_pedido')
-        .insert(detalles);
-
-      if (errorDetalle) {
-        throw errorDetalle;
-      }
-
-      // 🔹 LIMPIAR CARRITO
-      if (typeof window !== 'undefined') {
-        localStorage.removeItem('carrito');
-      }
-      this.loading = false;
-
-// REDIRECCIÓN REAL
-this.router.navigate(['/pedido-exito']);
-    } catch (err) {
-      console.error(err);
-      alert('Error al procesar pedido');
-      this.loading = false;
-    }
+  // 🔴 VALIDAR CARRITO
+  if (carrito.length === 0) {
+    alert('Carrito vacío');
+    this.loading = false;
+    return;
   }
+
+  try {
+
+    // 🔹 CREAR PEDIDO
+    const pedido: Pedido = {
+      nombre: this.nombre,
+      apellido: this.apellido,
+      celular: this.celular,
+      tipo_entrega: this.tipoEntrega,
+      ciudad: this.tipoEntrega === 'envio' ? this.ciudad : undefined,
+      ci: this.tipoEntrega === 'envio' ? this.ci : undefined
+    };
+
+    const { data, error } = await this.supabaseService.supabase
+      .from('pedidos')
+      .insert([pedido])
+      .select();
+
+    if (error || !data) {
+      throw error;
+    }
+
+    const pedidoId = data[0].id;
+
+    // 🔹 DETALLE PEDIDO
+    const detalles: DetallePedido[] = carrito.map(p => ({
+      pedido_id: pedidoId,
+      producto_id: p.id,
+      nombre: p.nombre,
+      precio: p.oferta ? p.precio_oferta : p.precio,
+      cantidad: 1
+    }));
+
+    const { error: errorDetalle } = await this.supabaseService.supabase
+      .from('detalle_pedido')
+      .insert(detalles);
+
+    if (errorDetalle) {
+      throw errorDetalle;
+    }
+
+    // 🔥 LIMPIAR CARRITO CORRECTAMENTE
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem(key); // ✅ CORRECTO
+    }
+
+    // 🔥 LIMPIAR ESTADO LOCAL (IMPORTANTE)
+    this.carrito = [];
+    this.total = 0;
+
+    // 🔥 ACTUALIZAR ICONO CARRITO (si tienes navbar)
+    window.dispatchEvent(new Event('storage'));
+
+    this.loading = false;
+
+    // 🚀 REDIRECCIÓN
+    this.router.navigate(['/pedido-exito']);
+
+  } catch (err) {
+    console.error(err);
+    alert('Error al procesar pedido');
+    this.loading = false;
+  }
+}
   departamentos = [
   'La Paz',
   'Cochabamba',
@@ -163,7 +165,7 @@ this.router.navigate(['/pedido-exito']);
   'Potosí',
   'Sucre',
   'Trinidad',
-  'Cibija'
+  'Cobija'
 ];
 
 errores = {

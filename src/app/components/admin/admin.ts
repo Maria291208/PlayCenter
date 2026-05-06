@@ -69,27 +69,29 @@ export class Admin implements OnInit {
   // imagen subir
   async subirImagen(): Promise<string> {
 
-    if (!this.archivo) return '';
+  if (!this.archivo) return '';
 
-    const nombre = Date.now() + '-' + this.archivo.name;
+  const nombreArchivo = `${Date.now()}-${this.archivo.name}`;
 
-    const { error } = await this.supabaseService.supabase
-      .storage
-      .from('productos')
-      .upload(nombre, this.archivo);
+  const { data, error } = await this.supabaseService.supabase.storage
+    .from('productos')
+    .upload(nombreArchivo, this.archivo, {
+      cacheControl: '3600',
+      upsert: false
+    });
 
-    if (error) {
-      console.error(error);
-      return '';
-    }
-
-    const { data } = this.supabaseService.supabase
-      .storage
-      .from('productos')
-      .getPublicUrl(nombre);
-
-    return data.publicUrl;
+  if (error) {
+    console.error('Error subiendo imagen:', error);
+    return '';
   }
+
+  //  URL PÚBLICA CORRECTA
+  const { data: urlData } = this.supabaseService.supabase.storage
+    .from('productos')
+    .getPublicUrl(nombreArchivo);
+
+  return urlData.publicUrl;
+}
 
   //crear
   async crear() {
